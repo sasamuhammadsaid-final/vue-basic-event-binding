@@ -23,6 +23,10 @@
       <p>Result: {{ counter }}</p>
       <input type="text" v-on:input="setName($event, 'Muhammad Said')">
       <p>Your Name: {{ name }}</p>
+      <form v-on:submit="submitForm">
+        <input type="text">
+        <button>Submit</button>
+      </form>
     </section>
   </body>
 </html>
