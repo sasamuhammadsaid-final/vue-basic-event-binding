@@ -3,11 +3,14 @@ const app = Vue.createApp({
     return {
       counter: 0,
       name: "",
+      confirmName: "",
     };
   },
   methods: {
-    submitForm(event) {
-      event.preventDefault();
+    confirmInput() {
+      this.confirmName = this.name;
+    },
+    submitForm() {
       alert("Form submitted!");
     },
     setName(event, lastname) {
