@@ -3,18 +3,33 @@ const app = Vue.createApp({
     return {
       counter: 10,
       name: "",
+      //fullname: "",
+      lastName: "",
     };
   },
+  watch: {
+    counter(value) {
+      if (value > 50) {
+        const that = this;
+        setTimeout(() => {
+          that.counter =  0;
+        }, 2000);
+      }
+    }
+    // name(value) {
+    //   this.fullname = (value == "") ? "" :  value + " " + this.lastName;
+    // },
+    // lastName(value) {
+    //   this.fullname = (value == "") ? "" : this.name + " " + value;
+    // }
+  },
   computed: {
-    fullName() {
+    fullname() {
       console.log("output Name ...");
-      return (this.name == "") ? "" : this.name + " " + "Muhammad Said";
+      return (this.name == "" && this.lastName == "") ? "" : this.name + " " + this.lastName;
     }
   },
   methods: {
-    setName(event) {
-      this.name = event.target.value;
-    },
     add(num) {
       this.counter = this.counter + num;
     },
@@ -23,11 +38,8 @@ const app = Vue.createApp({
     },
     resetInput() {
       this.name = "";
+      this.lastName = "";
     },
-    outputName() {
-      console.log("output Name ...");
-      return (this.name == "") ? "" : this.name + " " + "Muhammad Said";
-    }
   }
 });
 
