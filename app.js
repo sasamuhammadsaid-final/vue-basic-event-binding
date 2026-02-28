@@ -5,6 +5,12 @@ const app = Vue.createApp({
       name: "",
     };
   },
+  computed: {
+    fullName() {
+      console.log("output Name ...");
+      return (this.name == "") ? "" : this.name + " " + "Muhammad Said";
+    }
+  },
   methods: {
     setName(event) {
       this.name = event.target.value;
