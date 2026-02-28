@@ -18,6 +18,10 @@ const app = Vue.createApp({
     resetInput() {
       this.name = "";
     },
+    outputName() {
+      console.log("output Name ...");
+      return (this.name == "") ? "" : this.name + " " + "Muhammad Said";
+    }
   }
 });
 
